@@ -1,17 +1,31 @@
-import 'dart:convert';  // Import for JSON decoding
-
 class Post {
-  final int id;
+  final int? id;
+  final int userId;
   final String title;
   final String body;
 
-  Post({required this.id, required this.title, required this.body});
+  Post({
+    this.id,
+    this.userId = 1,
+    required this.title,
+    required this.body,
+  });
 
   factory Post.fromJson(Map<String, dynamic> json) {
     return Post(
       id: json['id'],
+      userId: json['userId'] ?? 1,
       title: json['title'],
       body: json['body'],
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      if (id != null) 'id': id,
+      'userId': userId,
+      'title': title,
+      'body': body,
+    };
   }
 }
