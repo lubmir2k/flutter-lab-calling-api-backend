@@ -175,51 +175,57 @@ class _PostCreateScreenState extends State<PostCreateScreen> {
               ),
             ),
 
-            // Response Display
-            if (_createdPost != null) ...[
-              const SizedBox(height: 24),
-              const Text(
-                'Server Response:',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Card(
-                color: Colors.green.shade50,
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const Icon(Icons.check_circle, color: Colors.green),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Created Post ID: ${_createdPost!.id}',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const Divider(height: 24),
-                      _buildInfoRow('Title', _createdPost!.title),
-                      const SizedBox(height: 8),
-                      _buildInfoRow('Body', _createdPost!.body),
-                      const SizedBox(height: 8),
-                      _buildInfoRow('User ID', '${_createdPost!.userId}'),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+            if (_createdPost != null) _buildResponseDisplay(),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildResponseDisplay() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 24),
+        const Text(
+          'Server Response:',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          color: Colors.green.shade50,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.check_circle, color: Colors.green),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Created Post ID: ${_createdPost!.id}',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ],
+                ),
+                const Divider(height: 24),
+                _buildInfoRow('Title', _createdPost!.title),
+                const SizedBox(height: 8),
+                _buildInfoRow('Body', _createdPost!.body),
+                const SizedBox(height: 8),
+                _buildInfoRow('User ID', '${_createdPost!.userId}'),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 

@@ -82,8 +82,9 @@ class ApiService {
       ).timeout(const Duration(seconds: 10));
 
       if (response.statusCode == 201) {
-        logger.i('✓ POST Success: Created post with ID ${json.decode(response.body)['id']}');
-        return Post.fromJson(json.decode(response.body));
+        final jsonResponse = json.decode(response.body);
+        logger.i('✓ POST Success: Created post with ID ${jsonResponse['id']}');
+        return Post.fromJson(jsonResponse);
       } else {
         logger.e('✗ POST Failed: Status ${response.statusCode}');
         throw Exception('Failed to create post: Status ${response.statusCode}');

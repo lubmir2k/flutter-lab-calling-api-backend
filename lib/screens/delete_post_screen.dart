@@ -176,41 +176,7 @@ class _DeletePostScreenState extends State<DeletePostScreen> {
               ),
             ),
 
-            // Success Display
-            if (_deleteSuccessful) ...[
-              const SizedBox(height: 24),
-              Card(
-                color: Colors.green.shade50,
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      const Icon(
-                        Icons.check_circle,
-                        color: Colors.green,
-                        size: 48,
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        'Post #$_deletedId Deleted',
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'The post has been successfully removed from the server.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.grey.shade700,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+            if (_deleteSuccessful) _buildSuccessDisplay(),
 
             const SizedBox(height: 32),
             // Note Card
@@ -252,6 +218,45 @@ class _DeletePostScreenState extends State<DeletePostScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildSuccessDisplay() {
+    return Column(
+      children: [
+        const SizedBox(height: 24),
+        Card(
+          color: Colors.green.shade50,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                const Icon(
+                  Icons.check_circle,
+                  color: Colors.green,
+                  size: 48,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Post #$_deletedId Deleted',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'The post has been successfully removed from the server.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.grey.shade700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

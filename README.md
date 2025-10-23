@@ -91,7 +91,7 @@ flutter build windows --release
 
 - **http: ^1.2.0** - HTTP client for API calls
 - **logger: ^2.4.0** - Logging with console output
-- **Dart SDK: ^3.6.0** - Modern Dart features
+- **Dart SDK: ^3.8.0** - Modern Dart features
 - **flutter_lints: ^6.0.0** - Code quality enforcement
 
 ## Resources
